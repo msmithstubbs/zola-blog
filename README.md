@@ -13,10 +13,14 @@ Run `sh build.sh`. Local builds and production builds on `main` use
 Project: `zola-blog` (hostname `zola-blog-127.pages.dev`).
 Production branch: `main`. Output directory: `public`.
 
+Set `ZOLA_VERSION=0.18.0` in both production and preview environment variables;
+Cloudflare installs Zola automatically. Do not add an `asdf plugin add` step:
+the plugin is already installed by the build environment.
+
 Set the build command to:
 
 ```sh
-asdf plugin add zola https://github.com/salasrod/asdf-zola && asdf install zola 0.18.0 && asdf global zola 0.18.0 && sh build.sh
+sh build.sh
 ```
 
 Do not pass `--base-url $CF_PAGES_URL` unconditionally: production also
